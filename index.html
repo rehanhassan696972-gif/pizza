@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Forno Rosso — Authentic Italian Pizza</title>
+  <meta name="description" content="Authentic Italian pizza, baked fresh and delivered in 30–45 minutes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <style>
+    :root {
+      --red: #3b82f6;
+      --red-dark: #1d4ed8;
+      --tomato: #60a5fa;
+      --cream: #0a0a0a;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #0ea5e9;
+      --line: #1e293b;
+      --card: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 80px
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    img {
+      max-width: 100%;
+      display: block
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      transition: all .4s cubic-bezier(0.23, 1, 0.32, 1);
+      font-family: inherit;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 150%;
+      height: 300%;
+      background: rgba(255, 255, 255, 0.15);
+      transition: all .6s cubic-bezier(0.23, 1, 0.32, 1);
+      transform: translate(-50%, -50%) rotate(45deg) translateY(100%);
+      z-index: -1;
+      border-radius: 40%;
+    }
+
+    .btn:hover::before {
+      transform: translate(-50%, -50%) rotate(45deg) translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 10px 25px -10px rgba(59, 130, 246, .6);
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 15px 30px -10px rgba(59, 130, 246, .8);
+      filter: url('#goo');
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, .4);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover {
+      background: var(--red);
+      border-color: var(--red);
+      transform: translateY(-3px) scale(1.02);
+      filter: url('#goo');
+      box-shadow: 0 10px 25px -10px rgba(59, 130, 246, .6);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+    }
+
+    .btn-ghost:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+      transform: translateY(-3px) scale(1.02);
+      filter: url('#goo');
+      box-shadow: 0 10px 25px -10px rgba(59, 130, 246, .6);
+    }
+
+    #app {
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+      will-change: transform, opacity;
+    }
+
+    .page-exit {
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+      filter: blur(15px);
+      pointer-events: none;
+    }
+
+    .page-enter {
+      opacity: 0;
+      transform: translateY(-30px) scale(1.05);
+      filter: blur(15px);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 10, 10, .92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      max-width: 1200px;
+      margin: 0 auto
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+    }
+
+    .logo-img {
+      height: 68px;
+      width: auto;
+      object-fit: contain;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      animation: floatLogo 4s ease-in-out infinite;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3));
+    }
+
+    @keyframes floatLogo {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .logo:hover .logo-img {
+      transform: scale(1.12) rotate(5deg);
+    }
+
+    .nav-links {
+      display: none;
+      gap: 28px;
+      font-weight: 500;
+      font-size: 15px
+    }
+
+    .nav-links a {
+      cursor: pointer;
+      position: relative;
+      padding: 6px 0
+    }
+
+    .nav-links a:hover {
+      color: var(--red)
+    }
+
+    .nav-links a.active {
+      color: var(--red)
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--red);
+      border-radius: 2px
+    }
+
+    .nav-cta {
+      display: none
+    }
+
+    @media(min-width:840px) {
+
+      .nav-links,
+      .nav-cta {
+        display: flex
+      }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      overflow: hidden
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, .15);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+      margin-bottom: 24px
+    }
+
+    .dot-pulse {
+      width: 8px;
+      height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, .7);
+      animation: pulse 2s infinite
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(74, 222, 128, .7)
+      }
+
+      70% {
+        box-shadow: 0 0 0 10px rgba(74, 222, 128, 0)
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0)
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 76px);
+      max-width: 900px;
+      margin-bottom: 20px
+    }
+
+    .hero h1 em {
+      color: var(--gold);
+      font-style: italic
+    }
+
+    .hero p {
+      font-size: clamp(16px, 2vw, 20px);
+      max-width: 580px;
+      opacity: .92;
+      margin-bottom: 32px
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px
+    }
+
+    .delivery-strip {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, .05);
+      backdrop-filter: blur(12px);
+      padding: 8px;
+      border-radius: 999px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: #fff;
+      z-index: 2;
+      border: 1px solid rgba(255, 255, 255, .15);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, .4);
+      width: max-content;
+      max-width: 90%
+    }
+
+    .delivery-strip span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, .1);
+      border-radius: 999px;
+      cursor: default;
+      transition: background .2s, transform .2s
+    }
+
+    .delivery-strip span:hover {
+      background: rgba(255, 255, 255, .2);
+      transform: translateY(-2px)
+    }
+
+    /* Quick categories */
+    .quick-cats {
+      padding: 50px 0 20px
+    }
+
+    .quick-cats h2 {
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+      text-align: center
+    }
+
+    .cats-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 8px 4px 16px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none
+    }
+
+    .cats-row::-webkit-scrollbar {
+      display: none
+    }
+
+    .cat-card {
+      flex: 0 0 auto;
+      width: 130px;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px 12px;
+      text-align: center;
+      box-shadow: 0 4px 20px -8px rgba(0, 0, 0, .3);
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      scroll-snap-align: start;
+      border: 2px solid transparent
+    }
+
+    .cat-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px -12px rgba(59, 130, 246, .25);
+      border-color: var(--red)
+    }
+
+    .cat-emoji {
+      font-size: 42px;
+      margin-bottom: 8px
+    }
+
+    .cat-name {
+      font-weight: 700;
+      font-size: 14px
+    }
+
+    /* Sections */
+    section.block {
+      padding: 80px 0
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 50px
+    }
+
+    .section-head .eyebrow {
+      background: rgba(59, 130, 246, .1);
+      color: var(--red);
+      margin-bottom: 14px
+    }
+
+    .section-head h2 {
+      font-size: clamp(32px, 5vw, 52px);
+      margin-bottom: 14px
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 17px
+    }
+
+    /* About */
+    .about {
+      background: var(--card)
+    }
+
+    .about-grid {
+      display: grid;
+      gap: 40px;
+      grid-template-columns: 1fr;
+      align-items: center
+    }
+
+    @media(min-width:880px) {
+      .about-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 70px
+      }
+    }
+
+    .about-img {
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6)
+    }
+
+    .about-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .about h2 {
+      font-size: clamp(32px, 4.5vw, 48px);
+      margin-bottom: 20px
+    }
+
+    .about p {
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 18px
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 28px
+    }
+
+    .about-feature {
+      padding: 16px;
+      background: var(--cream);
+      border-radius: 14px
+    }
+
+    .about-feature h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px
+    }
+
+    .about-feature p {
+      font-size: 13px;
+      margin: 0;
+      color: var(--muted)
+    }
+
+    /* Menu */
+    .menu-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr))
+    }
+
+    .pizza-card {
+      background: var(--card);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 6px 30px -12px rgba(0, 0, 0, .3);
+      transition: transform .25s ease, box-shadow .25s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column
+    }
+
+    .pizza-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px -20px rgba(59, 130, 246, .25)
+    }
+
+    .pizza-img {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: #000;
+      position: relative
+    }
+
+    .pizza-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s
+    }
+
+    .pizza-card:hover .pizza-img img {
+      transform: scale(1.08)
+    }
+
+    .pizza-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--red);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase
+    }
+
+    .pizza-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1
+    }
+
+    .pizza-body h3 {
+      font-size: 22px;
+      margin-bottom: 2px
+    }
+
+    .pizza-body .desc {
+      color: var(--muted);
+      font-size: 14px;
+      flex: 1
+    }
+
+    .pizza-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px
+    }
+
+    .price {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--red)
+    }
+
+    .add-btn {
+      background: var(--ink);
+      color: var(--cream);
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: .2s
+    }
+
+    .add-btn:hover {
+      background: var(--red);
+      transform: rotate(90deg) scale(1.1)
+    }
+
+    .add-btn.added {
+      background: #22c55e;
+      animation: pop .4s
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.3)
+      }
+
+      100% {
+        transform: scale(1)
+      }
+    }
+
+    /* Builder */
+    .builder {
+      background: linear-gradient(180deg, var(--cream), var(--card))
+    }
+
+    .builder-card {
+      background: var(--card);
+      border-radius: 32px;
+      padding: 60px 40px;
+      box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .4);
+      max-width: 900px;
+      margin: 0 auto
+    }
+
+    .steps {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 30px;
+      justify-content: center;
+      flex-wrap: wrap
+    }
+
+    .step {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--cream);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted)
+    }
+
+    .step.active {
+      background: var(--red);
+      color: #fff
+    }
+
+    .builder h3 {
+      font-size: 24px;
+      text-align: center;
+      margin-top: 48px;
+      margin-bottom: 28px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px
+    }
+
+    .opt {
+      padding: 18px 12px;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: .2s;
+      background: var(--card);
+      font-weight: 600;
+      font-size: 14px
+    }
+
+    .opt:hover {
+      border-color: var(--red)
+    }
+
+    .opt.selected {
+      border-color: var(--red);
+      background: rgba(59, 130, 246, .06);
+      color: var(--red)
+    }
+
+    .opt-emoji {
+      font-size: 30px;
+      display: block;
+      margin-bottom: 6px
+    }
+
+    .builder-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+      gap: 14px
+    }
+
+    .builder-total {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--red)
+    }
+
+    /* Why */
+    .why {
+      background: #000;
+      color: #fff
+    }
+
+    .why .section-head h2 {
+      color: #fff
+    }
+
+    .why .section-head p {
+      color: rgba(255, 255, 255, .7)
+    }
+
+    .why .section-head .eyebrow {
+      background: rgba(255, 255, 255, .1);
+      color: var(--gold)
+    }
+
+    .why-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr))
+    }
+
+    .why-card {
+      padding: 30px 24px;
+      background: rgba(255, 255, 255, .04);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      transition: .25s
+    }
+
+    .why-card:hover {
+      background: rgba(255, 255, 255, .08);
+      transform: translateY(-4px)
+    }
+
+    .why-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: var(--red);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      margin-bottom: 18px
+    }
+
+    .why-card h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px
+    }
+
+    .why-card p {
+      color: rgba(255, 255, 255, .65);
+      font-size: 14px
+    }
+
+    /* Testimonials */
+    .testi-row {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))
+    }
+
+    .testi {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 6px 30px -15px rgba(0, 0, 0, .4)
+    }
+
+    .stars {
+      color: var(--gold);
+      margin-bottom: 12px;
+      font-size: 18px
+    }
+
+    .testi p {
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 18px;
+      font-style: italic
+    }
+
+    .testi-user {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700
+    }
+
+    .testi-name {
+      font-weight: 700;
+      font-size: 14px
+    }
+
+    .testi-loc {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    /* Location */
+    .location {
+      background: var(--card)
+    }
+
+    .loc-grid {
+      display: grid;
+      gap: 30px;
+      grid-template-columns: 1fr;
+      align-items: stretch
+    }
+
+    @media(min-width:880px) {
+      .loc-grid {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    .map {
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 340px;
+      background: #000;
+      border: 1px solid var(--line)
+    }
+
+    .map iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      min-height: 340px
+    }
+
+    .loc-info h3 {
+      font-size: 28px;
+      margin-bottom: 14px
+    }
+
+    .zones {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .zone {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: var(--cream);
+      border-radius: 14px;
+      font-weight: 600
+    }
+
+    .zone span:last-child {
+      color: var(--red)
+    }
+
+    /* Final CTA */
+    .final-cta {
+      padding: 90px 10px;
+      background: #f8f0f0;
+      color: var(--red);
+      text-align: center;
+      border-radius: 20px;
+      margin: 60px 10px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line)
+    }
+
+    .final-cta::before {
+      content: '🍕';
+      position: absolute;
+      font-size: 300px;
+      opacity: .04;
+      top: -30px;
+      right: -30px;
+      transform: rotate(15deg);
+      filter: grayscale(1)
+    }
+
+    .final-cta h2 {
+      font-size: clamp(34px, 5vw, 56px);
+      margin-bottom: 14px;
+      position: relative
+    }
+
+    .final-cta p {
+      font-size: 18px;
+      opacity: .8;
+      margin-bottom: 30px;
+      position: relative
+    }
+
+    .final-cta .btn-primary {
+      background: var(--red);
+      color: #fff;
+      font-size: 18px;
+      padding: 18px 36px;
+      position: relative
+    }
+
+    .final-cta .btn-primary:hover {
+      background: var(--red-dark)
+    }
+
+    /* Footer */
+    footer {
+      background: #000;
+      color: #fff;
+      padding: 60px 20px 30px;
+      display: none;
+      /* Hidden initially */
+    }
+
+    .foot-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: 36px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      margin-bottom: 40px
+    }
+
+    .foot-col h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      color: var(--gold)
+    }
+
+    .foot-col a,
+    .foot-col p {
+      display: block;
+      color: rgba(255, 255, 255, .65);
+      font-size: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: color .2s
+    }
+
+    .foot-col a:hover {
+      color: #fff
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px
+    }
+
+    .socials a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .08);
+      display: grid;
+      place-items: center;
+      margin: 0;
+      font-size: 16px
+    }
+
+    .socials a:hover {
+      background: var(--red)
+    }
+
+    .copy {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      font-size: 13px;
+      color: rgba(255, 255, 255, .5);
+      text-align: center
+    }
+
+    /* Sticky bottom mobile nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+      z-index: 100;
+      box-shadow: 0 -8px 30px -10px rgba(0, 0, 0, .4)
+    }
+
+    .bn-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 6px 12px;
+      transition: .2s;
+      flex: 1;
+      max-width: 90px
+    }
+
+    .bn-item .bn-ico {
+      font-size: 22px
+    }
+
+    .bn-item.active {
+      color: var(--red)
+    }
+
+    .bn-cart {
+      position: relative
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -2px;
+      right: 6px;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 700
+    }
+
+    @media(min-width:840px) {
+      .bottom-nav {
+        display: none
+      }
+
+      body {
+        padding-bottom: 0
+      }
+    }
+
+    /* Inner page */
+    .page-hero {
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff;
+      padding: 80px 20px 60px;
+      text-align: center
+    }
+
+    .page-hero h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      margin-bottom: 12px
+    }
+
+    .page-hero p {
+      opacity: .9;
+      font-size: 18px
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 30px 0 0 20px;
+      color: var(--red);
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--ink);
+      color: var(--cream);
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .3s;
+      z-index: 200;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .6)
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0)
+    }
+
+    /* Form */
+    .form {
+      max-width: 520px;
+      margin: 40px auto;
+      background: var(--card);
+      padding: 32px;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px -20px rgba(0, 0, 0, .4)
+    }
+
+    .form label {
+      display: block;
+      font-weight: 600;
+      font-size: 13px;
+      margin: 14px 0 6px
+    }
+
+    .form input,
+    .form select,
+    .form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      background: var(--cream);
+      color: var(--ink)
+    }
+
+    .form input:focus,
+    .form select:focus,
+    .form textarea:focus {
+      outline: none;
+      border-color: var(--red)
+    }
+
+    .form .btn-primary {
+      width: 100%;
+      justify-content: center;
+      margin-top: 22px
+    }
+
+    .fade-in {
+      animation: fadeIn .4s ease
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .slide-from-left,
+    .slide-from-right {
+      transition: opacity 1.2s cubic-bezier(.16, 1, .3, 1), transform 1.2s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .slide-from-left:not(.visible),
+    .slide-from-right:not(.visible) {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .slide-from-left:not(.visible) {
+      transform: translateX(-60px);
+    }
+
+    .slide-from-right:not(.visible) {
+      transform: translateX(60px);
+    }
+
+    .visible {
+      opacity: 1 !important;
+      transform: none !important;
+      pointer-events: auto !important;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        min-height: 85vh;
+        text-align: center;
+        background: #000;
+        /* Dark background as fallback for video */
+      }
+
+      .hero-video {
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+
+      .hero-inner {
+        padding: 80px 20px 180px;
+      }
+
+      .hero h1 {
+        font-size: clamp(32px, 9vw, 42px);
+        margin: 0 auto 16px;
+      }
+
+      .hero p {
+        margin: 0 auto 28px;
+        font-size: 16px;
+      }
+
+      .hero-ctas {
+        justify-content: center;
+      }
+
+      .delivery-strip {
+        bottom: 20px;
+        flex-direction: column;
+        width: auto;
+        max-width: 90%;
+        border-radius: 20px;
+        gap: 6px;
+        padding: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+      }
+
+      .delivery-strip span {
+        width: max-content;
+        justify-content: center;
+        padding: 6px 14px;
+        font-size: 12px;
+        font-weight: 500;
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .about-features {
+        grid-template-columns: 1fr;
+      }
+
+      .cats-row {
+        gap: 12px;
+      }
+
+      .cat-card {
+        width: 110px;
+        padding: 14px 8px;
+      }
+
+      .cat-emoji {
+        font-size: 32px;
+      }
+
+      .builder-card {
+        padding: 24px 16px;
+      }
+
+      .options {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .opt {
+        padding: 14px 8px;
+        font-size: 13px;
+      }
+
+      .opt-emoji {
+        font-size: 24px;
+      }
+
+      .section-head h2 {
+        font-size: 32px;
+      }
+
+      .final-cta {
+        margin: 40px 15px;
+        padding: 60px 20px;
+      }
+
+      .final-cta h2 {
+        font-size: 30px;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Refine animation starting positions for mobile */
+      .slide-from-left:not(.visible) {
+        transform: translateX(-25px);
+      }
+
+      .slide-from-right:not(.visible) {
+        transform: translateX(25px);
+      }
+    }
+
+    /* Mobile Sidebar Styles */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .sidebar-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -280px;
+      width: 280px;
+      height: 100%;
+      background: var(--card);
+      z-index: 1001;
+      transition: right 0.3s ease;
+      padding: 40px 24px;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .sidebar.active {
+      right: 0;
+    }
+
+    .sidebar-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .sidebar-link {
+      font-size: 18px;
+      font-weight: 600;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    @media (max-width: 840px) {
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    /* Checkout Animation Styles */
+    .checkout-anim-container {
+      position: relative;
+      min-height: 900px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 100px;
+      overflow: visible;
+      background: radial-gradient(circle at center, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+    }
+
+    .delivery-guy {
+      width: 140px;
+      height: auto;
+      margin-bottom: 20px;
+      z-index: 5;
+    }
+
+    .suitcase-container {
+      position: relative;
+      width: 340px;
+      height: 240px;
+      z-index: 6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .suitcase-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.4));
+    }
+
+    .checkout-form-wrap {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      width: 90vw;
+      max-width: 480px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .checkout-form-wrap .form {
+      margin: 0;
+      box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      background: #111827;
+      /* Solid dark background for maximum text clarity */
+      padding: 40px;
+      border-radius: 32px;
+    }
+
+    .checkout-form-wrap h3 {
+      color: #fff;
+      font-size: 28px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .checkout-form-wrap label {
+      color: #fff;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      opacity: 0.9;
+    }
+
+    .checkout-form-wrap input,
+    .checkout-form-wrap select {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 16px;
+      padding: 14px;
+    }
+
+    .checkout-form-wrap input::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .checkout-bg-elements {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: filter 0.8s ease;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="logo" onclick="go('home')">
+        <img src="logo.png" alt="Forno Rosso Logo" class="logo-img">
+      </div>
+      <nav class="nav-links">
+        <a onclick="go('home')">Home</a>
+        <a onclick="go('menu')">Menu</a>
+        <a onclick="go('builder')">Build Your Pizza</a>
+        <a onclick="go('about')">About</a>
+        <a onclick="go('locations')">Locations</a>
+        <a onclick="go('contact')">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <button class="btn btn-primary" onclick="go('order')">Order Now</button>
+      </div>
+      <div class="menu-toggle" onclick="toggleSidebar(true)">☰</div>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-close" onclick="toggleSidebar(false)">✕</div>
+    <div class="logo" style="margin-bottom:20px" onclick="go('home');toggleSidebar(false)">
+      <img src="logo.png" alt="Forno Rosso Logo" class="logo-img" style="height: 90px;">
+    </div>
+    <div class="sidebar-link" onclick="go('home');toggleSidebar(false)">Home</div>
+    <div class="sidebar-link" onclick="go('menu');toggleSidebar(false)">Menu</div>
+    <div class="sidebar-link" onclick="go('builder');toggleSidebar(false)">Build Your Pizza</div>
+    <div class="sidebar-link" onclick="go('about');toggleSidebar(false)">About Us</div>
+    <div class="sidebar-link" onclick="go('locations');toggleSidebar(false)">Locations</div>
+    <div class="sidebar-link" onclick="go('contact');toggleSidebar(false)">Contact</div>
+    <button class="btn btn-primary" style="margin-top:20px; width:100%; justify-content:center"
+      onclick="go('order');toggleSidebar(false)">Order Now 🛵</button>
+  </div>
+
+  <main id="app"></main>
+
+  <nav class="bottom-nav">
+    <div class="bn-item active" data-page="home" onclick="go('home')"><span class="bn-ico">🏠</span>Home</div>
+    <div class="bn-item" data-page="menu" onclick="go('menu')"><span class="bn-ico">🍕</span>Menu</div>
+    <div class="bn-item" data-page="order" onclick="go('order')"><span class="bn-ico">🛵</span>Order</div>
+    <div class="bn-item bn-cart" data-page="cart" onclick="go('cart')"><span class="bn-ico">🛒</span>Cart<span
+        class="cart-badge" id="cartBadge">0</span></div>
+    <div class="bn-item" data-page="account" onclick="go('account')"><span class="bn-ico">👤</span>Account</div>
+  </nav>
+
+  <div class="toast" id="toast">Added to cart 🍕</div>
+
+  <script>
+    const PIZZAS = [
+      { id: 1, name: 'Margherita Classica', desc: 'San Marzano tomato, fior di latte, fresh basil', price: 499, img: 'https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=600&q=80', badge: 'Bestseller' },
+      { id: 2, name: 'Pepperoni Diavola', desc: 'Spicy pepperoni, mozzarella, chili oil', price: 599, img: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&q=80', badge: 'Spicy' },
+      { id: 3, name: 'Quattro Formaggi', desc: 'Mozzarella, gorgonzola, parmesan, fontina', price: 649, img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80' },
+      { id: 4, name: 'Prosciutto e Rucola', desc: 'Parma ham, arugula, shaved parmesan', price: 699, img: 'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600&q=80', badge: 'Premium' },
+      { id: 5, name: 'Veggie Garden', desc: 'Bell peppers, olives, mushrooms, onions', price: 549, img: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=80', badge: 'Veg' },
+      { id: 6, name: 'Tartufo Bianco', desc: 'White truffle cream, mushrooms, mozzarella', price: 799, img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80', badge: 'Chef' },
+      { id: 7, name: 'BBQ Chicken Feast', desc: 'Grilled chicken, BBQ sauce, red onions, cilantro', price: 649, img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80' },
+      { id: 8, name: 'Hawaiian Aloha', desc: 'Honey-glazed ham, pineapple, mozzarella', price: 599, img: 'https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=600&q=80' },
+      { id: 9, name: 'Meat Lovers', desc: 'Pepperoni, Italian sausage, bacon, ham', price: 749, img: 'https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?w=600&q=80', badge: 'Heavy' },
+      { id: 10, name: 'Capricciosa', desc: 'Artichokes, mushrooms, ham, olives, egg', price: 679, img: 'https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=600&q=80' },
+      { id: 11, name: 'Napoletana', desc: 'Anchovies, capers, olives, oregano', price: 529, img: 'https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?w=600&q=80' },
+      { id: 12, name: 'Buffalo Margherita', desc: 'Buffalo mozzarella, cherry tomatoes, pesto', price: 699, img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGl6emF8ZW58MHx8MHx8fDA%3D', badge: 'Fresh' },
+      { id: 13, name: 'Spinach & Ricotta', desc: 'Fresh spinach, ricotta, garlic oil, nutmeg', price: 579, img: 'https://images.unsplash.com/photo-1755554042274-240b385705b2?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8c3BpbmFjaCUyMGFuZCUyMHJpY290dGF8ZW58MHx8MHx8fDA%3D' },
+      { id: 14, name: 'Pesto Genovese', desc: 'Pesto base, chicken, sundried tomatoes', price: 659, img: 'https://images.unsplash.com/photo-1555072956-7758afb20e8f?w=600&q=80' },
+      { id: 15, name: 'Diavola Salami', desc: 'Spicy Italian salami, red chili, red onion', price: 629, img: 'https://images.unsplash.com/photo-1620174645265-05820da4ff20?w=600&q=80', badge: 'Spicy' },
+      { id: 16, name: 'Wild Mushroom', desc: 'Shiitake, oyster, and button mushrooms, truffle oil', price: 729, img: 'https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?w=600&q=80' },
+      { id: 17, name: 'Classic Calzone', desc: 'Folded pizza with ham, ricotta, and mozzarella', price: 589, img: 'https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?w=600&q=80' },
+      { id: 18, name: 'Burrata Delight', desc: 'Creamy burrata, mortadella, crushed pistachios', price: 849, img: 'https://images.unsplash.com/photo-1772958984376-ca6f3f54fd8e?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8QnVycmF0YSUyMERlbGlnaHR8ZW58MHx8MHx8fDA%3D', badge: 'Luxury' },
+      { id: 19, name: 'Nduja & Honey', desc: 'Spicy Calabrian nduja, hot honey, mozzarella', price: 719, img: 'https://images.unsplash.com/photo-1585238342024-78d387f4a707?w=600&q=80' },
+      { id: 20, name: 'Pollo Adobo', desc: 'Marinated chicken, bell peppers, chipotle', price: 639, img: 'https://images.unsplash.com/photo-1613564834361-9436948817d1?w=600&q=80' },
+      { id: 21, name: 'Seafood Royale', desc: 'Prawns, calamari, mussels, garlic, parsley', price: 899, img: 'https://media.istockphoto.com/id/618951784/photo/seafood-italian-pizza-slice-on-wood-dish.webp?a=1&b=1&s=612x612&w=0&k=20&c=L1hgNnrYtYltrkOJJbUUUznvGMvxbfEU6_RlKxEcadU=', badge: 'Premium' },
+      { id: 22, name: 'Bresaola & Grana', desc: 'Aged beef bresaola, arugula, grana padano', price: 779, img: 'https://images.unsplash.com/photo-1552539618-7eec9b4d1796?w=600&q=80' },
+      { id: 23, name: 'Salsiccia e Friarielli', desc: 'Italian sausage, wild broccoli rabe, smoked provola', price: 689, img: 'https://media.istockphoto.com/id/1791072748/photo/top-view-of-italian-pizza-with-cheese-sausages-and-rapini-or-broccoli-rabe-neapolitan-pizza.webp?a=1&b=1&s=612x612&w=0&k=20&c=5JllD7fnR7PYVLkkzIQdMIjRT7ww4A4yBBhAipRibXs=' },
+      { id: 24, name: 'Paneer Tikka Fusion', desc: 'Spiced paneer, tandoori sauce, capsicum', price: 549, img: 'https://images.unsplash.com/photo-1593504049359-74330189a345?w=600&q=80', badge: 'Fusion' }
+    ];
+    const CATS = [
+      { emoji: '🍕', name: 'Margherita' }, { emoji: '🌶️', name: 'Pepperoni' }, { emoji: '🥬', name: 'Veggie' },
+      { emoji: '🧀', name: 'Cheese' }, { emoji: '🍄', name: 'Truffle' }, { emoji: '🛠️', name: 'Custom' }
+    ];
+    let cart = [];
+
+    function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1800) }
+    function addToCart(id, btn) { const p = PIZZAS.find(x => x.id === id); if (p) { cart.push(p); document.getElementById('cartBadge').textContent = cart.length; toast(p.name + ' added 🍕'); if (btn) { btn.classList.add('added'); btn.innerHTML = '✓'; setTimeout(() => { btn.classList.remove('added'); btn.innerHTML = '+' }, 900) } } }
+
+    function pizzaCard(p) {
+      return `<div class="pizza-card" onclick="go('product',${p.id})">
+  <div class="pizza-img">${p.badge ? `<span class="pizza-badge">${p.badge}</span>` : ''}<img src="${p.img}" alt="${p.name}" loading="lazy"/></div>
+  <div class="pizza-body">
+    <h3>${p.name}</h3>
+    <div class="desc">${p.desc}</div>
+    <div class="pizza-foot"><span class="price">₹${p.price.toFixed(0)}</span>
+    <button class="add-btn" onclick="event.stopPropagation();addToCart(${p.id},this)">+</button></div>
+  </div></div>`}
+
+    const PAGES = {
+      home: () => `
+    <section class="hero">
+      <video class="hero-video" src="pizaa.mp4" autoplay loop muted playsinline preload="auto"></video>
+      <div class="hero-inner">
+        <div class="eyebrow"><span class="dot-pulse"></span>Open now · Delivering across the city</div>
+        <h1>Authentic Italian Pizza,<br/><em>Baked Fresh</em> in Minutes.</h1>
+        <p>Hand-stretched dough, San Marzano tomatoes, and a 900°F wood-fired oven. Real Italian, delivered hot to your door.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" onclick="go('order')">🛵 Order Now</button>
+          <button class="btn btn-secondary" onclick="go('menu')">View Menu</button>
+        </div>
+      </div>
+      <div class="delivery-strip">
+        <span>🛵 Delivered in 30–45 min</span>
+        <span>⭐ 4.9 from 2,400+ reviews</span>
+        <span>🔥 Wood-fired since 1987</span>
+      </div>
+    </section>
+
+    <section class="block about">
+      <div class="container about-grid">
+        <div class="about-img slide-from-left"><img src="https://images.unsplash.com/photo-1593504049359-74330189a345?w=800&q=80" alt="Wood fired oven"/></div>
+        <div class="slide-from-right">
+          <div class="eyebrow" style="background:rgba(192,32,43,.1);color:var(--red);margin-bottom:14px">Our Story</div>
+          <h2>From Naples,<br/>with love.</h2>
+          <p>Three generations of pizzaioli. Dough fermented for 48 hours. Tomatoes from the volcanic soil of Mount Vesuvius. Mozzarella made daily.</p>
+          <p>Every pizza is a postcard from Italy — baked in 90 seconds at 900°F.</p>
+          <div class="about-features">
+            <div class="about-feature"><h4>🌾 48h Dough</h4><p>Slow fermented for digestibility</p></div>
+            <div class="about-feature"><h4>🍅 DOP Tomatoes</h4><p>Direct from San Marzano</p></div>
+            <div class="about-feature"><h4>🔥 Wood-Fired</h4><p>900°F in under 90 seconds</p></div>
+            <div class="about-feature"><h4>🧀 Daily Mozzarella</h4><p>Made fresh each morning</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-cats container">
+      <h2>Quick Picks</h2>
+      <div class="cats-row">
+        ${CATS.map(c => `<div class="cat-card" onclick="go('menu')"><div class="cat-emoji">${c.emoji}</div><div class="cat-name">${c.name}</div></div>`).join('')}
+      </div>
+    </section>
+
+    <section class="block container">
+      <div class="section-head">
+        <div class="eyebrow">Menu Highlights</div>
+        <h2>Crowd Favorites</h2>
+        <p>Our most-ordered pizzas — handcrafted, oven-blistered, and ready in minutes.</p>
+      </div>
+      <div class="menu-grid">${PIZZAS.slice(0, 8).map(pizzaCard).join('')}</div>
+      <div style="text-align:center;margin-top:40px"><button class="btn btn-ghost" onclick="go('menu')">View Full Menu →</button></div>
+    </section>
+
+    <section class="block builder">
+      <div class="container">
+        <div class="builder-card" style="text-align:center">
+          <div class="section-head" style="margin-bottom:30px">
+            <div class="eyebrow" style="background:rgba(192,32,43,.1);color:var(--red)">Make It Yours</div>
+            <h2>Build Your Own Pizza</h2>
+            <p>Four steps. Endless combinations. Your dream pizza, your way.</p>
+          </div>
+          <button class="btn btn-primary" style="font-size:18px;padding:16px 36px" onclick="go('builder')">Let's Build →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block why">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Why Forno Rosso</div>
+          <h2>Pizza you can trust.</h2>
+          <p>Fast, fresh, and obsessed with quality — every single bake.</p>
+        </div>
+        <div class="why-grid">
+          <div class="why-card"><div class="why-icon">⚡</div><h4>30–45 min Delivery</h4><p>Hot, fast, and tracked in real time from oven to door.</p></div>
+          <div class="why-card"><div class="why-icon">🌿</div><h4>Fresh Ingredients</h4><p>Sourced daily from local farms and Italian DOP suppliers.</p></div>
+          <div class="why-card"><div class="why-icon">⭐</div><h4>4.9 Star Rated</h4><p>Loved by 2,400+ verified customers across the city.</p></div>
+          <div class="why-card"><div class="why-icon">🥗</div><h4>Veg & Halal</h4><p>Wide selection for every diet, with halal-certified meats.</p></div>
+          <div class="why-card"><div class="why-icon">🧼</div><h4>5-Star Hygiene</h4><p>Health-rated kitchens, sealed deliveries, contactless option.</p></div>
+          <div class="why-card"><div class="why-icon">💳</div><h4>Easy Payments</h4><p>Apple Pay, Google Pay, cards & cash on delivery.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block container">
+      <div class="section-head">
+        <div class="eyebrow">Reviews</div>
+        <h2>Don't take our word for it</h2>
+      </div>
+      <div class="testi-row">
+        ${[
+          { n: 'Sofia M.', l: 'Downtown', t: 'Best pizza in the city. The crust is incredible — chewy, smoky, perfect.', a: 'S' },
+          { n: 'James R.', l: 'Riverside', t: 'Delivered hot in 28 minutes. Tasted like I was back in Naples.', a: 'J' },
+          { n: 'Aisha K.', l: 'Westside', t: 'The truffle pizza changed my life. Will be ordering weekly.', a: 'A' }
+        ].map(r => `<div class="testi"><div class="stars">★★★★★</div><p>"${r.t}"</p><div class="testi-user"><div class="avatar">${r.a}</div><div><div class="testi-name">${r.n}</div><div class="testi-loc">${r.l}</div></div></div></div>`).join('')}
+      </div>
+    </section>
+
+    <section class="block location">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Delivery Areas</div>
+          <h2>We deliver to your doorstep</h2>
+        </div>
+        <div class="loc-grid">
+          <div class="map"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=12.45%2C41.88%2C12.52%2C41.92&layer=mapnik" loading="lazy"></iframe></div>
+          <div class="loc-info">
+            <h3>Coverage & Times</h3>
+            <p style="color:var(--muted)">Free delivery on orders over ₹999. Live tracking from oven to door.</p>
+            <div class="zones">
+              <div class="zone"><span>📍 Downtown</span><span>20–30 min</span></div>
+              <div class="zone"><span>📍 Riverside</span><span>30–40 min</span></div>
+              <div class="zone"><span>📍 Westside</span><span>35–45 min</span></div>
+              <div class="zone"><span>📍 Northgate</span><span>40–50 min</span></div>
+            </div>
+            <button class="btn btn-primary" style="margin-top:24px" onclick="go('locations')">Check your area →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="final-cta">
+      <h2>Hungry? Get your pizza in under 40 minutes.</h2>
+      <p>No queues. No waiting. Just pizza, delivered hot.</p>
+      <button class="btn btn-primary" onclick="go('order')">🛵 Order Now</button>
+    </div>
+  `,
+
+      menu: () => `
+    <div class="page-hero"><h1>Our Full Menu</h1><p>Hand-crafted pizzas, pasta, and more.</p></div>
+    <section class="block container">
+      <div class="menu-grid">${PIZZAS.map(pizzaCard).join('')}</div>
+    </section>
+  `,
+
+      product: (id) => {
+        const p = PIZZAS.find(x => x.id === id) || PIZZAS[0]; return `
+    <div class="back-link" onclick="go('menu')">← Back to menu</div>
+    <section class="block container">
+      <div style="display:grid;gap:40px;grid-template-columns:1fr;align-items:start" class="prod-grid">
+        <div style="border-radius:24px;overflow:hidden;aspect-ratio:1"><img src="${p.img}" style="width:100%;height:100%;object-fit:cover"/></div>
+        <div>
+          <h1 style="font-size:48px;margin-bottom:14px">${p.name}</h1>
+          <p style="color:var(--muted);font-size:18px;margin-bottom:20px">${p.desc}</p>
+          <div class="price" style="font-size:42px;margin-bottom:24px">₹${p.price.toFixed(0)}</div>
+          <button class="btn btn-primary" onclick="addToCart(${p.id})">Add to Cart</button>
+          <button class="btn btn-ghost" style="margin-left:10px" onclick="go('cart')">View Cart</button>
+        </div>
+      </div>
+    </section>
+    <style>@media(min-width:768px){.prod-grid{grid-template-columns:1fr 1fr !important}}</style>
+  `},
+
+      builder: () => `
+    <div class="page-hero"><h1>Build Your Own Pizza</h1><p>Four steps to your dream slice.</p></div>
+    <section class="block container"><div class="builder-card">${builderInner()}</div></section>
+  `,
+
+      about: () => `
+    <div class="page-hero"><h1>Our Story</h1><p>From Naples to your neighborhood.</p></div>
+    <section class="block container about">
+      <div class="about-grid">
+        <div class="about-img slide-from-left"><img src="https://images.unsplash.com/photo-1593504049359-74330189a345?w=800&q=80"/></div>
+        <div class="slide-from-right">
+          <h2>Three generations of fire and flour.</h2>
+          <p>Forno Rosso started in 1987 in a tiny corner of Naples. Today, we bring that same wood-fired tradition to your city — using the same recipes, the same imported ingredients, and the same obsession with the perfect crust.</p>
+          <p>Every pizzaiolo on our team is trained in the Neapolitan tradition. Every ingredient is sourced with care. Every pizza is a love letter to Italy.</p>
+        </div>
+      </div>
+    </section>
+  `,
+
+      locations: () => `
+    <div class="page-hero"><h1>Find Us</h1><p>Five locations across the city. Delivery everywhere.</p></div>
+    <section class="block container">
+      <div class="loc-grid">
+        <div class="map"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=12.45%2C41.88%2C12.52%2C41.92&layer=mapnik"></iframe></div>
+        <div>
+          <div class="zones">
+            <div class="zone"><span>📍 Downtown — 12 Via Roma</span><span>Open until 11pm</span></div>
+            <div class="zone"><span>📍 Riverside — 88 Lungo Tevere</span><span>Open until 11pm</span></div>
+            <div class="zone"><span>📍 Westside — 4 Piazza Bella</span><span>Open until 12am</span></div>
+            <div class="zone"><span>📍 Northgate — 21 Via Verde</span><span>Open until 10pm</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  `,
+
+      contact: () => `
+<div class="page-hero">
+  <h1>Get in Touch</h1>
+  <p>We'd love to hear from you.</p>
+</div>
+
+<div class="form">
+
+  <label>Name</label>
+  <input id="wa_name" required placeholder="Your name"/>
+
+  <label>Email</label>
+  <input id="wa_email" type="email" required placeholder="you@example.com"/>
+
+  <label>Message</label>
+  <textarea id="wa_message" rows="5" placeholder="How can we help?"></textarea>
+
+  <button class="btn btn-primary" onclick="sendToWhatsApp()">
+    Send Message
+  </button>
+
+</div>
+`,
+
+      order: () => `
+    <div class="page-hero"><h1>Start Your Order</h1><p>Pick a category to get started.</p></div>
+    <section class="block container">
+      <div class="cats-row" style="justify-content:center;flex-wrap:wrap">
+        ${CATS.map(c => `<div class="cat-card" onclick="go('menu')"><div class="cat-emoji">${c.emoji}</div><div class="cat-name">${c.name}</div></div>`).join('')}
+      </div>
+      <div style="text-align:center;margin-top:40px">
+        <button class="btn btn-primary" onclick="go('menu')">Browse Full Menu →</button>
+      </div>
+    </section>
+  `,
+
+      cart: () => {
+        if (cart.length === 0) return `<div class="page-hero"><h1>Your Cart</h1><p>Empty — let's fix that.</p></div>
+      <div style="text-align:center;padding:60px 20px"><div style="font-size:80px;margin-bottom:20px">🛒</div>
+      <button class="btn btn-primary" onclick="go('menu')">Browse Menu</button></div>`;
+        const total = cart.reduce((s, p) => s + p.price, 0);
+        return `<div class="page-hero"><h1>Your Cart</h1><p>${cart.length} item${cart.length > 1 ? 's' : ''}</p></div>
+    <section class="block container" style="max-width:680px">
+      ${cart.map((p, i) => `<div style="display:flex;gap:16px;padding:16px;background:var(--card);border-radius:16px;margin-bottom:12px;align-items:center">
+        <img src="${p.img}" style="width:70px;height:70px;border-radius:12px;object-fit:cover"/>
+        <div style="flex:1"><div style="font-weight:700">${p.name}</div><div style="color:var(--muted);font-size:13px">${p.desc}</div></div>
+        <div class="price">₹${p.price.toFixed(0)}</div>
+        <button class="add-btn" style="background:#eee;color:var(--ink)" onclick="cart.splice(${i},1);document.getElementById('cartBadge').textContent=cart.length;render()">×</button>
+      </div>`).join('')}
+      <div style="display:flex;justify-content:space-between;padding:24px 0;font-size:24px;font-weight:700;border-top:2px solid var(--line);margin-top:14px">
+        <span>Total</span><span class="price">₹${total.toFixed(0)}</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="go('checkout')">Checkout →</button>
+    </section>`
+      },
+
+      checkout: () => `
+    <div class="page-hero"><h1>Order Checkout</h1><p>Luxury delivered to your doorstep.</p></div>
+    <div class="checkout-anim-container">
+      <div id="checkoutBg" class="checkout-bg-elements">
+        <div id="deliveryGuy" class="delivery-guy">
+          <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="25" r="18" fill="var(--red)"/>
+            <path d="M30 45C30 45 50 40 70 45L75 80H25L30 45Z" fill="var(--ink)" opacity="0.9"/>
+            <rect x="38" y="80" width="10" height="30" rx="2" fill="var(--red)"/>
+            <rect x="52" y="80" width="10" height="30" rx="2" fill="var(--red)"/>
+            <path d="M70 45L88 65" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+            <path d="M30 45L12 65" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div id="suitcase" class="suitcase-container">
+          <svg class="suitcase-svg" viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="35" width="180" height="95" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="4"/>
+            <path d="M70 35V20C70 12 75 8 80 8H120C125 8 130 12 130 20V35" stroke="var(--line)" stroke-width="4"/>
+            <rect x="35" y="65" width="130" height="10" rx="5" fill="var(--red)" opacity="0.2"/>
+            <path id="suitcaseLid" d="M10 75H190" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="100" cy="85" r="14" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+      <div id="checkoutFormWrap" class="checkout-form-wrap">
+          <form class="form" onsubmit="event.preventDefault();sendOrderToWhatsApp()">
+            <h3 style="margin-top:0; margin-bottom:20px; font-style:normal; text-align:center">Finalize Your Order</h3>
+            <label>Full Name</label><input id="check_name" required placeholder="John Doe"/>
+            <label>Phone</label><input id="check_phone" type="tel" required placeholder="+1..."/>
+            <label>Delivery Address</label><input id="check_address" required placeholder="Street, City, Zip"/>
+            <label>Payment</label><select id="check_payment"><option>💵 Cash on delivery</option><option>💳 Card</option><option>🍎 Apple Pay</option></select>
+            <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:25px">Send to WhatsApp 🛵</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  `,
+
+      account: () => `
+    <div class="page-hero"><h1>My Account</h1><p>Sign in to track orders & save favorites.</p></div>
+    <form class="form" onsubmit="event.preventDefault();toast('Signed in 👋');go('home')">
+      <label>Email</label><input type="email" required placeholder="you@example.com"/>
+      <label>Password</label><input type="password" required placeholder="••••••••"/>
+      <button class="btn btn-primary">Sign In</button>
+    </form>
+  `
+    };
+
+    function builderInner() {
+      return `
+  <div class="steps"><div class="step active">1. Crust</div><div class="step">2. Sauce</div><div class="step">3. Cheese</div><div class="step">4. Toppings</div></div>
+  <h3>Choose your crust</h3>
+  <div class="options">
+    ${[['🍞', 'Classic'], ['🌾', 'Thin'], ['🥖', 'Thick'], ['🧈', 'Stuffed']].map((o, i) => `<div class="opt ${i === 0 ? 'selected' : ''}" onclick="this.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.remove('selected'));this.classList.add('selected')"><span class="opt-emoji">${o[0]}</span>${o[1]}</div>`).join('')}
+  </div>
+  <h3>Choose your sauce</h3>
+  <div class="options">
+    ${[['🍅', 'Tomato'], ['🌿', 'Pesto'], ['🥛', 'White'], ['🌶️', 'Spicy']].map((o, i) => `<div class="opt ${i === 0 ? 'selected' : ''}" onclick="this.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.remove('selected'));this.classList.add('selected')"><span class="opt-emoji">${o[0]}</span>${o[1]}</div>`).join('')}
+  </div>
+  <div class="builder-foot">
+    <div><div style="font-size:13px;color:var(--muted)">Your custom pizza</div><div class="builder-total">₹499</div></div>
+    <button class="btn btn-primary" onclick="addToCart(1);go('cart')">Add to Cart →</button>
+  </div>
+`}
+
+
+
+
+  </script>
+  <script>
+    async function go(page, arg) {
+      const app = document.getElementById('app');
+      const fn = PAGES[page]; if (!fn) return;
+
+      // 1. Start Exit Transition
+      app.classList.add('page-exit');
+
+      // Wait for exit animation
+      await new Promise(r => setTimeout(r, 400));
+
+      // 2. Swap Content
+      app.innerHTML = fn(arg);
+
+      // 3. Reset for Entry
+      app.classList.remove('page-exit');
+      app.classList.add('page-enter');
+
+      // Trigger reflow
+      void app.offsetWidth;
+
+      // 4. Start Entry Transition
+      setTimeout(() => {
+        app.classList.remove('page-enter');
+      }, 50);
+
+      const footer = document.querySelector('footer');
+      if (footer) footer.style.display = 'block';
+
+      setTimeout(() => {
+        document.querySelectorAll('#app video').forEach(v => {
+          v.muted = true;
+          const playVideo = () => {
+            v.play().catch(err => {
+              console.log("Autoplay blocked", err);
+              document.addEventListener('touchstart', () => v.play(), { once: true });
+            });
+          };
+          playVideo();
+          setTimeout(playVideo, 100);
+          v.addEventListener('timeupdate', function () {
+            if (this.duration && this.currentTime >= this.duration - 0.2) {
+              this.currentTime = 0.05;
+              this.play();
+            }
+          });
+        });
+        const obs = new IntersectionObserver(ents => {
+          ents.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.classList.add('visible');
+              obs.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.slide-from-left, .slide-from-right').forEach(el => obs.observe(el));
+      }, 150);
+
+      if (page === 'checkout') {
+        setTimeout(runCheckoutAnimation, 500);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.querySelectorAll('.bn-item').forEach(el => el.classList.toggle('active', el.dataset.page === page));
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      history.replaceState(null, '', '#' + page);
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById('sidebar').classList.toggle('active', open);
+      document.getElementById('sidebarOverlay').classList.toggle('active', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    function sendToWhatsApp() {
+      const name = document.getElementById('wa_name').value;
+      const email = document.getElementById('wa_email').value;
+      const message = document.getElementById('wa_message').value;
+      if (!name || !email || !message) { alert("Please fill in all fields."); return; }
+      const phoneNumber = "923120696972";
+      const waMessage = "*New Contact Inquiry*%0A%0A" + "*Name:* " + name + "%0A" + "*Email:* " + email + "%0A" + "*Message:* " + message;
+      window.open("https://wa.me/" + phoneNumber + "?text=" + waMessage, '_blank');
+    }
+
+    function sendOrderToWhatsApp() {
+      const name = document.getElementById('check_name').value;
+      const phone = document.getElementById('check_phone').value;
+      const address = document.getElementById('check_address').value;
+      const payment = document.getElementById('check_payment').value;
+
+      if (!name || !phone || !address) { alert("Please fill all fields!"); return; }
+      if (cart.length === 0) { alert("Your cart is empty!"); return; }
+
+      const total = cart.reduce((sum, p) => sum + p.price, 0);
+      let itemsList = "";
+      cart.forEach((p, i) => {
+        itemsList += (i + 1) + ". " + p.name + " (₹" + p.price + ")%0A";
+      });
+
+      const phoneNumber = "923120696972";
+      const waMessage = "*🍕 NEW PIZZA ORDER*%0A" +
+        "--------------------------%0A" +
+        "*Customer Details:*%0A" +
+        "👤 *Name:* " + name + "%0A" +
+        "📞 *Phone:* " + phone + "%0A" +
+        "📍 *Address:* " + address + "%0A" +
+        "💳 *Payment:* " + payment + "%0A%0A" +
+        "*Order Items:*%0A" + itemsList + "%0A" +
+        "*Total Amount:* ₹" + total.toFixed(0) + "%0A" +
+        "--------------------------%0A" +
+        "Please confirm my order! 🛵";
+
+      window.open("https://wa.me/" + phoneNumber + "?text=" + waMessage, '_blank');
+
+      cart = [];
+      document.getElementById('cartBadge').textContent = 0;
+      toast('Order sent to WhatsApp! 🍕');
+      setTimeout(() => go('home'), 1500);
+    }
+
+    function runCheckoutAnimation() {
+      const tl = gsap.timeline();
+
+      // Initial state
+      gsap.set("#deliveryGuy", { x: -200, opacity: 0 });
+      gsap.set("#suitcase", { scale: 0, opacity: 0 });
+      gsap.set("#checkoutFormWrap", { y: 100, opacity: 0, pointerEvents: 'none' });
+
+      tl.to("#deliveryGuy", {
+        duration: 1.2,
+        x: 0,
+        opacity: 1,
+        ease: "power3.out"
+      })
+        .to("#suitcase", {
+          duration: 0.8,
+          scale: 1,
+          opacity: 1,
+          ease: "back.out(1.7)"
+        }, "-=0.4")
+        .to("#checkoutFormWrap", {
+          duration: 1.2,
+          y: -180, // Adjusted to keep the form centered in the view
+          opacity: 1,
+          pointerEvents: 'auto',
+          ease: "power4.out"
+        }, "-=0.2")
+        .to("#checkoutBg", {
+          duration: 1,
+          filter: "blur(20px)",
+          opacity: 0.3,
+          scale: 0.9,
+          ease: "power2.inOut"
+        }, "-=1");
+    }
+    window.addEventListener('DOMContentLoaded', () => go('home'));
+  </script>
+
+  <footer>
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="logo" style="margin-bottom:14px" onclick="go('home')">
+          <img src="logo.png" alt="Forno Rosso Logo" class="logo-img" style="height: 80px;">
+        </div>
+        <p>Authentic Italian pizza, baked fresh and delivered hot since 1987.</p>
+        <div class="socials"><a>📷</a><a>🐦</a><a>📘</a><a>🎵</a></div>
+      </div>
+      <div class="foot-col">
+        <h4>Menu</h4><a onclick="go('menu')">All Pizzas</a><a onclick="go('builder')">Build Your Own</a><a
+          onclick="go('menu')">Sides & Drinks</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4><a onclick="go('about')">About</a><a onclick="go('locations')">Locations</a><a
+          onclick="go('contact')">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Hours</h4>
+        <p>Mon–Thu: 11am – 11pm</p>
+        <p>Fri–Sat: 11am – 1am</p>
+        <p>Sun: 12pm – 10pm</p>
+        <p>📞 +1 (555) 123-PIZZA</p>
+      </div>
+    </div>
+    <div class="copy">© 2026 Forno Rosso. Made with 🍅 in Naples.</div>
+  </footer>
+
+  <svg style="visibility: hidden; position: absolute;" width="0" height="0" xmlns="http://www.w3.org/2000/svg"
+    version="1.1">
+    <defs>
+      <filter id="goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo" />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
+</body>
+
+</html>
